@@ -143,6 +143,9 @@ body::before{
 }
 
 .share-btn{
+    border:none;
+cursor:pointer;
+
   width:45px;
   height:45px;
 
