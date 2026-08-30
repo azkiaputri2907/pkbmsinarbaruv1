@@ -3,18 +3,104 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Galeri PKBM</title>
+  <title>Galeri - PKBM Sinar Baru</title>
 
   <link rel="stylesheet" href="../style.css">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
-
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .gallery-container {
+      max-width: 1000px;
+      margin: -20px auto 50px;
+      padding: 0 20px;
+    }
 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.2));
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 8px 8px 18px rgba(185, 168, 210, 0.15), -5px -5px 12px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      transition: all 0.35s ease;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 12px 12px 25px rgba(180, 150, 220, 0.22), -6px -6px 15px rgba(255, 255, 255, 1);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.04);
+    }
+
+    /* MODAL POPUP PREVIEW FOTO */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .close-modal:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: rotate(90deg);
+    }
+  </style>
 </head>
 
 <body>
@@ -22,49 +108,139 @@
   <div class="blob blob2"></div>
   <div class="blob blob4"></div>
 
+  <!-- HERO SECTION -->
   <section class="hero">
-
     <a href="../index.html" class="share-btn">
       <i class="fa-solid fa-arrow-left"></i>
     </a>
 
     <div class="hero-content">
-
-      <!-- LOGO -->
-<div class="logo">
-  <img src="../assets/logo.png" alt="Logo PKBM">
-</div>
-    
+      <div class="logo">
+        <img src="../assets/logo.png" alt="Logo PKBM">
+      </div>
       <h1>Galeri PKBM</h1>
-
-      <p>
-        Dokumentasi kegiatan belajar dan aktivitas PKBM
-      </p>
-
+      <p>Dokumentasi acara, agenda seru, dan momen berkesan PKBM Sinar Baru</p>
     </div>
-
   </section>
 
-  <section class="program-section">
+  <!-- GALLERY SECTION -->
+  <section class="gallery-container">
+    <div class="gallery-grid">
 
-    <div class="menu-card">
+      <!-- Foto 19 (Terbaru) -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1Z59EvLkARzmIFoNXJS1uT7uqoHFW_m9s')">
+        <img src="https://lh3.googleusercontent.com/d/1Z59EvLkARzmIFoNXJS1uT7uqoHFW_m9s" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
 
-      <div class="menu-left">
+      <!-- Foto 18 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1NeP-KlAJ6aebmx6e7F6kgQP_2ngeVmlV')">
+        <img src="https://lh3.googleusercontent.com/d/1NeP-KlAJ6aebmx6e7F6kgQP_2ngeVmlV" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
 
-        <div class="icon-circle orange">
-          <i class="fa-solid fa-image"></i>
-        </div>
+      <!-- Foto 17 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1ABSQmK0CjIfm2XDb3Kvfn_XdaWc6TblY')">
+        <img src="https://lh3.googleusercontent.com/d/1ABSQmK0CjIfm2XDb3Kvfn_XdaWc6TblY" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
 
-        <div>
-          <h3>Galeri Sedang Disiapkan</h3>
-          <p>Dokumentasi kegiatan akan segera tersedia</p>
-        </div>
+      <!-- Foto 16 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1Y_FDXlGKRv_LZ-jJMkt9SHR9pS97giiI')">
+        <img src="https://lh3.googleusercontent.com/d/1Y_FDXlGKRv_LZ-jJMkt9SHR9pS97giiI" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
 
+      <!-- Foto 15 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1fBw80ucvNJZ9vQwntQCLUUNub6_HeLOx')">
+        <img src="https://lh3.googleusercontent.com/d/1fBw80ucvNJZ9vQwntQCLUUNub6_HeLOx" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 14 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1DgVhLH68Y-ETUcI_W2UnQFwVjk4WJp5M')">
+        <img src="https://lh3.googleusercontent.com/d/1DgVhLH68Y-ETUcI_W2UnQFwVjk4WJp5M" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 13 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1DLPC57z4eWfnQNP_dKbs8Kp_JmHFPo9K')">
+        <img src="https://lh3.googleusercontent.com/d/1DLPC57z4eWfnQNP_dKbs8Kp_JmHFPo9K" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 12 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1xByBIDIo9qq9Avf-ebXMbI04syakLBOG')">
+        <img src="https://lh3.googleusercontent.com/d/1xByBIDIo9qq9Avf-ebXMbI04syakLBOG" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 11 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1slXFpLmPPDK-h_sFYGpKH4B-44Dz6ktR')">
+        <img src="https://lh3.googleusercontent.com/d/1slXFpLmPPDK-h_sFYGpKH4B-44Dz6ktR" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 10 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1KmigD-bH3az00DUmpMmqGbDonfilHrWK')">
+        <img src="https://lh3.googleusercontent.com/d/1KmigD-bH3az00DUmpMmqGbDonfilHrWK" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 9 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1yEPbDUo5lz4fos2gi1fleo6OJykQ06tP')">
+        <img src="https://lh3.googleusercontent.com/d/1yEPbDUo5lz4fos2gi1fleo6OJykQ06tP" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 8 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/187d9TQEDTQASvC9YcC8_LATFjXILnH1b')">
+        <img src="https://lh3.googleusercontent.com/d/187d9TQEDTQASvC9YcC8_LATFjXILnH1b" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 7 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/14ua-v9YvFzziS5vRofZbDph3aXJFSUNY')">
+        <img src="https://lh3.googleusercontent.com/d/14ua-v9YvFzziS5vRofZbDph3aXJFSUNY" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 6 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1aQFyuV1FdNP__PLqO08UG7KEzeNE02GK')">
+        <img src="https://lh3.googleusercontent.com/d/1aQFyuV1FdNP__PLqO08UG7KEzeNE02GK" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 5 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1BuvQTpZaOjY6pTHBbMox7f-ITXuNeKJP')">
+        <img src="https://lh3.googleusercontent.com/d/1BuvQTpZaOjY6pTHBbMox7f-ITXuNeKJP" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 4 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1btFgq5JVQ9kDP1HRsaX5vE2j8nh2eeCG')">
+        <img src="https://lh3.googleusercontent.com/d/1btFgq5JVQ9kDP1HRsaX5vE2j8nh2eeCG" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 3 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1CsbJ0I-8RvMqugRjxRlk3Gj7SDA4hfqp')">
+        <img src="https://lh3.googleusercontent.com/d/1CsbJ0I-8RvMqugRjxRlk3Gj7SDA4hfqp" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 2 -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1VqmVyw3mI-M8urHXEHr4r_ZOTLTNbvoC')">
+        <img src="https://lh3.googleusercontent.com/d/1VqmVyw3mI-M8urHXEHr4r_ZOTLTNbvoC" alt="Dokumentasi PKBM" loading="lazy">
+      </div>
+
+      <!-- Foto 1 (Paling Lama / Paling Bawah) -->
+      <div class="gallery-card" onclick="openModal('https://lh3.googleusercontent.com/d/1eeoYuLxTt4AE9N-yRuCOj_TOCN15_EWu')">
+        <img src="https://lh3.googleusercontent.com/d/1eeoYuLxTt4AE9N-yRuCOj_TOCN15_EWu" alt="Dokumentasi PKBM" loading="lazy">
       </div>
 
     </div>
-
   </section>
+
+  <!-- MODAL FULL VIEW -->
+  <div class="modal-overlay" id="imageModal" onclick="closeModal()">
+    <span class="close-modal">&times;</span>
+    <img class="modal-img" id="fullImage" src="" alt="Preview Foto">
+  </div>
+
+  <script>
+    function openModal(src) {
+      document.getElementById('fullImage').src = src;
+      document.getElementById('imageModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.remove('active');
+    }
+  </script>
 
 </body>
 </html>

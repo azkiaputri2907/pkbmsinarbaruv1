@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buku Tamu - PKBM Sinar Baru</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- MAIN STYLESHEET -->
+  <link rel="stylesheet" href="../style.css">
+
+  <style>
+    .page-container {
+      max-width: 600px;
+      margin: 20px auto 60px;
+      padding: 0 20px;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .back-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff, #f2eaff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      text-decoration: none;
+      box-shadow: 8px 8px 16px rgba(181, 151, 220, 0.18), -5px -5px 12px rgba(255, 255, 255, 0.9);
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .form-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.25));
+      border-radius: 28px;
+      padding: 30px 24px;
+      box-shadow: 10px 10px 22px rgba(185, 168, 210, 0.15), -6px -6px 14px rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      animation: fadeUp 0.8s ease;
+    }
+
+    .form-title {
+      text-align: center;
+      color: #4c4459;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #524a61;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 16px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      background: #ffffff;
+      border-color: #D6BEEA;
+      box-shadow: 0 0 0 3px rgba(214, 190, 234, 0.4);
+    }
+
+    textarea {
+      resize: vertical;
+      height: 90px;
+    }
+
+    canvas {
+      border: 2px dashed #D6BEEA;
+      border-radius: 18px;
+      background-color: rgba(255, 255, 255, 0.8);
+      cursor: crosshair;
+      width: 100%;
+      height: 150px;
+      touch-action: none;
+    }
+
+    .btn-clear {
+      background: #F98BA9;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      margin-top: 8px;
+      box-shadow: 3px 3px 8px rgba(249, 139, 169, 0.3);
+      transition: 0.3s;
+    }
+
+    .btn-clear:hover {
+      transform: translateY(-2px);
+      background: #e87a98;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(145deg, #7FB9E6, #62a3d7);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 6px 6px 16px rgba(127, 185, 230, 0.3);
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 8px 8px 20px rgba(127, 185, 230, 0.4);
+    }
+
+    .btn-submit:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    #message {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      display: none;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* STYLING POP-UP MODAL BERHASIL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+      border-radius: 28px;
+      padding: 35px 25px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .modal-icon {
+      font-size: 60px;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+
+    .modal-card h3 {
+      color: #4c4459;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 13px;
+      color: #6d6480;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .redirect-text {
+      font-size: 12px !important;
+      color: #8c8499 !important;
+      margin-bottom: 15px !important;
+    }
+
+    #countdown {
+      font-weight: 700;
+      color: #7FB9E6;
+    }
+
+    .btn-modal {
+      width: 100%;
+      background: linear-gradient(145deg, #7FB9E6, #62a3d7);
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 4px 4px 12px rgba(127, 185, 230, 0.3);
+      transition: 0.3s;
+    }
+
+    .btn-modal:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 6px 16px rgba(127, 185, 230, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING BLOBS -->
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="blob blob4"></div>
+
+  <div class="page-container">
+    
+    <!-- HEADER NAVIGASI -->
+    <div class="header-nav">
+      <a href="../index.html" class="back-btn" title="Kembali ke Beranda">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="form-card">
+      <h2 class="form-title">Formulir Buku Tamu</h2>
+
+      <form id="guestbookForm">
+        <div class="form-group">
+          <label for="nama">Nama Lengkap *</label>
+          <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+        </div>
+
+        <div class="form-group">
+          <label for="jabatan">Jabatan / Instansi *</label>
+          <input type="text" id="jabatan" required placeholder="Contoh: Penilik / Dinas Pendidikan Kab.Banjar">
+        </div>
+
+        <div class="form-group">
+          <label for="tujuan">Tujuan Kunjungan *</label>
+          <input type="text" id="tujuan" required placeholder="Contoh: Kunjungan Kerja">
+        </div>
+
+        <div class="form-group">
+          <label for="kesan">Kesan / Pesan / Saran</label>
+          <textarea id="kesan" placeholder="Masukkan kesan atau saran Anda"></textarea>
+        </div>
+
+        <div class="form-group">
+  <label for="no_wa">Nomor WhatsApp *</label>
+  <input 
+    type="tel" 
+    id="no_wa" 
+    required 
+    placeholder="08xxxxxxxxxx" 
+    inputmode="numeric" 
+    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+  >
+</div>
+
+        <div class="form-group">
+          <label>Tanda Tangan (TTD) *</label>
+          <canvas id="signaturePad"></canvas>
+          <button type="button" class="btn-clear" id="clearCanvas">
+            <i class="fa-solid fa-rotate-left"></i> Hapus Tanda Tangan
+          </button>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Kirim Buku Tamu</button>
+      </form>
+
+      <div id="message"></div>
+    </div>
+
+  </div>
+
+  <!-- POP-UP MODAL SUCCESS -->
+  <div id="successModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Berhasil Terkirim!</h3>
+      <p>Data buku tamu Anda telah disimpan. Terima kasih telah mengunjungi PKBM Sinar Baru.</p>
+      <p class="redirect-text">Kembali ke Beranda dalam <span id="countdown">10</span> detik...</p>
+      <button class="btn-modal" onclick="goToHome()">Kembali Sekarang</button>
+    </div>
+  </div>
+
+  <script>
+    // URL WEB APP GOOGLE APPS SCRIPT
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyN2wWFtBVTalogx6olIv68gf18uIAjjH1WBFZi3X87N7gsCh2kR6o-oyAUmg4rTvmhqQ/exec";
+
+    // Setup Canvas Tanda Tangan
+    const canvas = document.getElementById('signaturePad');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#4c4459';
+    }
+    window.addEventListener('load', resizeCanvas);
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDrawing(e) {
+      isDrawing = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      e.preventDefault();
+    }
+
+    function draw(e) {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      e.preventDefault();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseleave', stopDrawing);
+
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+
+    document.getElementById('clearCanvas').addEventListener('click', () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    // Fungsi Redirect ke Beranda
+    function goToHome() {
+      window.location.href = "../index.html";
+    }
+
+    // Kirim Data via Fetch API
+    const form = document.getElementById('guestbookForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const messageDiv = document.getElementById('message');
+    const modal = document.getElementById('successModal');
+    const countdownEl = document.getElementById('countdown');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const blank = document.createElement('canvas');
+      blank.width = canvas.width;
+      blank.height = canvas.height;
+      if (canvas.toDataURL() === blank.toDataURL()) {
+        alert("Harap berikan Tanda Tangan Anda!");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "Mengirim...";
+
+      const payload = {
+        nama: document.getElementById('nama').value,
+        jabatan: document.getElementById('jabatan').value,
+        tujuan: document.getElementById('tujuan').value,
+        kesan: document.getElementById('kesan').value,
+        no_wa: document.getElementById('no_wa').value,
+        ttd: canvas.toDataURL('image/png')
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(response => response.json())
+      .then(data => {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Kirim Buku Tamu";
+        if (data.result === 'success') {
+          form.reset();
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          messageDiv.style.display = "none";
+
+          // Tampilkan Pop-Up Modal
+          modal.classList.add('active');
+
+          // Jalankan Hitung Mundur 10 Detik
+          let seconds = 10;
+          const timer = setInterval(() => {
+            seconds--;
+            countdownEl.innerText = seconds;
+            if (seconds <= 0) {
+              clearInterval(timer);
+              goToHome();
+            }
+          }, 1000);
+
+        } else {
+          throw new Error(data.message);
+        }
+      })
+      .catch(error => {
+        submitBtn.disabled = false;
+        submitBtn.innerText = "Kirim Buku Tamu";
+        messageDiv.className = "error";
+        messageDiv.innerText = "Gagal menyimpan data: " + error.message;
+        messageDiv.style.display = "block";
+      });
+    });
+  </script>
+
+</body>
+</html>

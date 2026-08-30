@@ -316,6 +316,71 @@ cursor:pointer;
   color:#8c8499;
 }
 
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #524a61;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.45);
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 4px 4px 10px rgba(185, 168, 210, 0.12);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.social-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 6px 6px 15px rgba(185, 168, 210, 0.22);
+}
+
+.social-item i {
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+/* Warna Ikon Khusus */
+.social-item .fa-envelope {
+  background: linear-gradient(135deg, #7FB9E6, #4A90E2);
+}
+
+.social-item .fa-whatsapp {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+}
+
+.social-item .fa-instagram {
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+}
+
+.social-item .fa-location-dot {
+  background: linear-gradient(135deg, #FF6B6B, #EE5253);
+}
+
+.icon-circle.green {
+  background-color: #28a745;
+  color: #ffffff;
+}
+
 .icon-circle{
   width:55px;
   height:55px;
